@@ -1,0 +1,28 @@
+[project]
+name = "maxwell"
+version = "0.1.0"
+description = "Neural quantum error decoder for the rotated surface code on Apple MLX"
+readme = "README.md"
+authors = [
+    { name = "Rajan Sharma", email = "rajansharma9218@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.11.0",
+    "mlx>=0.32.0",
+    "numpy>=2.5.1",
+    "pymatching>=2.4.0",
+    "stim>=1.16.0",
+]
+
+[project.scripts]
+maxwell = "maxwell.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.26,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
