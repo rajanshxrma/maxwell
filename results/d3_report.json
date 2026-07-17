@@ -1,0 +1,72 @@
+{
+  "distance": 3,
+  "rounds": 3,
+  "results": [
+    {
+      "physical_error_rate": 0.002,
+      "shots": 200000,
+      "mwpm_logical_error_rate": 0.00307,
+      "mwpm_errors": 614,
+      "mwpm_shots_per_second": 5502523.760212212,
+      "neural_logical_error_rate": 0.002665,
+      "neural_errors": 533,
+      "neural_shots_per_second": 14133.197150557102
+    },
+    {
+      "physical_error_rate": 0.003,
+      "shots": 200000,
+      "mwpm_logical_error_rate": 0.00662,
+      "mwpm_errors": 1324,
+      "mwpm_shots_per_second": 7321593.451257841,
+      "neural_logical_error_rate": 0.00601,
+      "neural_errors": 1202,
+      "neural_shots_per_second": 14361.964348786418
+    },
+    {
+      "physical_error_rate": 0.005,
+      "shots": 200000,
+      "mwpm_logical_error_rate": 0.016935,
+      "mwpm_errors": 3387,
+      "mwpm_shots_per_second": 4543213.089188836,
+      "neural_logical_error_rate": 0.01575,
+      "neural_errors": 3150,
+      "neural_shots_per_second": 14641.693910762633
+    },
+    {
+      "physical_error_rate": 0.008,
+      "shots": 200000,
+      "mwpm_logical_error_rate": 0.04022,
+      "mwpm_errors": 8044,
+      "mwpm_shots_per_second": 3184916.23669475,
+      "neural_logical_error_rate": 0.03837,
+      "neural_errors": 7674,
+      "neural_shots_per_second": 13613.749419198222
+    },
+    {
+      "physical_error_rate": 0.01,
+      "shots": 200000,
+      "mwpm_logical_error_rate": 0.058535,
+      "mwpm_errors": 11707,
+      "mwpm_shots_per_second": 2522980.1547785676,
+      "neural_logical_error_rate": 0.05656,
+      "neural_errors": 11312,
+      "neural_shots_per_second": 13815.543941020265
+    }
+  ],
+  "model": {
+    "arch": "transformer",
+    "checkpoint": "checkpoints/d3_transformer"
+  },
+  "latency": {
+    "physical_error_rate": 0.005,
+    "trials": 200,
+    "mwpm": {
+      "median_us": 5.1249990065116435,
+      "p90_us": 6.337200647976715
+    },
+    "neural": {
+      "median_us": 1017.0414998356136,
+      "p90_us": 1103.9704995710053
+    }
+  }
+}
