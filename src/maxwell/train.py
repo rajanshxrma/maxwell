@@ -87,6 +87,11 @@ def train(
     init_from: Path | None = None,
     log=print,
 ) -> tuple[nn.Module, dict]:
+    # Cap MLX's Metal allocator so long runs do not grow into swap under
+    # system memory pressure.
+    mx.set_memory_limit(4 * 1024**3)  # 4GB working-set ceiling
+    mx.set_cache_limit(512 * 1024**2)  # 512MB reusable-buffer cache ceiling
+
     (train_det, train_obs), (val_det, val_obs) = split_dataset(
         dataset, train_config.val_fraction, train_config.seed
     )
