@@ -46,6 +46,11 @@ def compare_sweep(
     The evaluation seed space is offset far from the training seed space so
     test shots are never the shots the model trained on.
     """
+    # Cap MLX allocator cache during batched eval loops so repeated mx.eval()
+    # calls stay bounded in physical memory instead of paging to swap.
+    mx.set_memory_limit(4 * 1024**3)
+    mx.set_cache_limit(512 * 1024**2)
+
     rows = []
     for i, p in enumerate(noise_rates):
         circuit = make_circuit(distance, rounds, p)
