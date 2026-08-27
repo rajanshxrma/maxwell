@@ -1,0 +1,72 @@
+{
+  "distance": 5,
+  "rounds": 5,
+  "results": [
+    {
+      "physical_error_rate": 0.002,
+      "shots": 200000,
+      "mwpm_logical_error_rate": 0.001075,
+      "mwpm_errors": 215,
+      "mwpm_shots_per_second": 359883.1371372599,
+      "neural_logical_error_rate": 0.025405,
+      "neural_errors": 5081,
+      "neural_shots_per_second": 276.92923562146274
+    },
+    {
+      "physical_error_rate": 0.003,
+      "shots": 200000,
+      "mwpm_logical_error_rate": 0.0034,
+      "mwpm_errors": 680,
+      "mwpm_shots_per_second": 252518.98225696504,
+      "neural_logical_error_rate": 0.051145,
+      "neural_errors": 10229,
+      "neural_shots_per_second": 300.31594778700594
+    },
+    {
+      "physical_error_rate": 0.005,
+      "shots": 200000,
+      "mwpm_logical_error_rate": 0.0138,
+      "mwpm_errors": 2760,
+      "mwpm_shots_per_second": 124982.28766522628,
+      "neural_logical_error_rate": 0.11484,
+      "neural_errors": 22968,
+      "neural_shots_per_second": 278.82571375848664
+    },
+    {
+      "physical_error_rate": 0.008,
+      "shots": 200000,
+      "mwpm_logical_error_rate": 0.04891,
+      "mwpm_errors": 9782,
+      "mwpm_shots_per_second": 106682.7757642746,
+      "neural_logical_error_rate": 0.2135,
+      "neural_errors": 42700,
+      "neural_shots_per_second": 228.91210959122625
+    },
+    {
+      "physical_error_rate": 0.01,
+      "shots": 200000,
+      "mwpm_logical_error_rate": 0.083555,
+      "mwpm_errors": 16711,
+      "mwpm_shots_per_second": 102764.23813289295,
+      "neural_logical_error_rate": 0.27148,
+      "neural_errors": 54296,
+      "neural_shots_per_second": 196.12206429388942
+    }
+  ],
+  "model": {
+    "arch": "transformer",
+    "checkpoint": "checkpoints/d5_capped"
+  },
+  "latency": {
+    "physical_error_rate": 0.005,
+    "trials": 200,
+    "mwpm": {
+      "median_us": 13.416516594588757,
+      "p90_us": 40.71730654686689
+    },
+    "neural": {
+      "median_us": 6499.2705010809,
+      "p90_us": 7711.187261156736
+    }
+  }
+}

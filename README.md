@@ -40,7 +40,7 @@ uv run maxwell plot --json results/d3_report.json --out results/d3_comparison.pn
 
 A single sub-1M-parameter transformer trained once across the mixed noise range (`p in [0.002, 0.010]`) outperforms MWPM on logical error rate at every physical error rate tested (`200,000` fresh evaluation shots per rate from a disjoint seed space; raw output in `results/d3_report.json`):
 
-| Physical error rate (`p`) | Fresh eval shots | MWPM LER | `maxwell` LER | Relative LER reduction |
+| Physical error rate (`p`) | Fresh eval shots | MWPM LER | `maxwell` LER | Relative reduction |
 |---|---|---|---|---|
 | 0.002 | 200,000 | 0.307% | 0.266% | 13.4% |
 | 0.003 | 200,000 | 0.662% | 0.601% | 9.2% |
@@ -60,6 +60,35 @@ Batch throughput hides streaming overhead, so `maxwell eval` also benchmarks sin
 - `maxwell` Transformer (Python + MLX Metal dispatch): `1,017.0 us` median (`1,104.0 us` p90), `~14.6k` shots/s batched
 
 At `batch_size = 1`, Python-to-Metal command buffer submission dominates runtime compared to PyMatching's in-process C++ call. Closing that gap for real-time hardware budgets requires compiled C++/Metal inference or dedicated FPGA/ASIC execution rather than eager Python dispatch.
+
+## Distance-5 Scaling Experiment (`d = 5`, 120 Detectors)
+
+Moving from `d = 3` (`3` rounds, `24` detectors) to `d = 5` (`5` rounds, `120` detectors) increases sequence length by 5x (`25x` self-attention matrix area) and expands the syndrome state space exponentially. To test laptop-scale scaling limits without external GPUs, the exact same sub-1M-parameter architecture was run at `d = 5` under a capped 3-epoch M1 budget (`results/d5_report.json`):
+
+| Physical error rate (`p`) | Fresh eval shots | MWPM LER | `maxwell` LER (3-epoch cap) | Ratio vs MWPM |
+|---|---|---|---|---|
+| 0.002 | 200,000 | 0.1075% | 2.5405% | 23.6x |
+| 0.003 | 200,000 | 0.3400% | 5.1145% | 15.0x |
+| 0.005 | 200,000 | 1.3800% | 11.4840% | 8.3x |
+| 0.008 | 200,000 | 4.8910% | 21.3500% | 4.4x |
+| 0.010 | 200,000 | 8.3555% | 27.1480% | 3.3x |
+
+![Logical error rate: neural decoder vs MWPM at distance 5](results/d5_comparison.png)
+
+Across epochs 1 to 3, mixed-rate validation accuracy climbed monotonically from `84.93%` (`15.07%` LER) to `86.48%` (`13.53%` LER) with no plateau before the 3-epoch laptop budget ended, while single-shot median latency grew to `6,499 us` vs `13.4 us` for MWPM. Reaching parity and beyond at `d >= 5` requires scaling model capacity (`d_model`, layers) and training epochs on multi-GPU compute rather than a 3-epoch M1 budget.
+
+## Architecture
+
+1. **Circuit-level syndrome sampling (`src/maxwell/data.py`)**: Compiles Stim `surface_code:rotated_memory_z` circuits with depolarizing noise after Clifford layers, pre-measurement depolarization, and reset/measurement flip errors, outputting binary space-time detection events and ground-truth observable flips.
+2. **MWPM baseline (`src/maxwell/baseline.py`)**: Extracts Stim's `detector_error_model(decompose_errors=True)` into PyMatching for apples-to-apples scoring on identical test shots.
+3. **MLX decoders (`src/maxwell/model.py`)**: Includes `MLPDecoder` (sanity check baseline) and `TransformerDecoder` (learned binary-value + detector-index embeddings, prepended `CLS` token, 4 pre-norm self-attention blocks at `d_model = 128`, 4 heads).
+4. **Resumable compiled training (`src/maxwell/train.py`)**: Uses `mx.compile` over model and optimizer state, explicit Metal memory/cache ceilings (`4 GB` / `512 MB`) to prevent swap thrashing on long sweeps, atomic `.tmp` -> `os.replace` mid-epoch checkpoints, and `--init-from` warm-start continuation.
+
+## Scope & Next Steps
+
+- Currently targets `memory_z` logical observable decoding; lattice-surgery and mid-circuit logical gate decoding require space-time graph or recurrent windowing across variable rounds.
+- Checkpoints are trained over `p in [0.002, 0.010]`; behavior outside that noise band is not calibrated.
+- Priority next steps for `d >= 5`: wider/deeper transformer capacity on cloud GPU compute, soft analog readout inputs in place of hard binary detector bits, and C++/Metal fused inference for low-latency single-shot decoding.
 
 ## Testing
 
