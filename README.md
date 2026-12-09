@@ -40,7 +40,7 @@ uv run maxwell plot --json results/d3_report.json --out results/d3_comparison.pn
 
 A single sub-1M-parameter transformer trained once across the mixed noise range (`p in [0.002, 0.010]`) outperforms MWPM on logical error rate at every physical error rate tested (`200,000` fresh evaluation shots per rate from a disjoint seed space; raw output in `results/d3_report.json`):
 
-| Physical error rate (`p`) | Fresh eval shots | MWPM LER | `maxwell` LER | Relative reduction |
+| Physical error rate (`p`) | Fresh eval shots | MWPM LER | `maxwell` LER | Relative LER reduction |
 |---|---|---|---|---|
 | 0.002 | 200,000 | 0.307% | 0.266% | 13.4% |
 | 0.003 | 200,000 | 0.662% | 0.601% | 9.2% |
