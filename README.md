@@ -42,7 +42,7 @@ A single sub-1M-parameter transformer trained once across the mixed noise range 
 
 | Physical error rate (`p`) | Fresh eval shots | MWPM LER | `maxwell` LER | Relative LER reduction |
 |---|---|---|---|---|
-| 0.002 | 200,000 | 0.307% | 0.266% | 13.4% |
+| 0.002 | 200,000 | 0.307% | 0.266% | 13.2% |
 | 0.003 | 200,000 | 0.662% | 0.601% | 9.2% |
 | 0.005 | 200,000 | 1.694% | 1.575% | 7.0% |
 | 0.008 | 200,000 | 4.022% | 3.837% | 4.6% |
@@ -50,7 +50,7 @@ A single sub-1M-parameter transformer trained once across the mixed noise range 
 
 ![Logical error rate: neural decoder vs MWPM at distance 3](results/d3_comparison.png)
 
-The relative gain peaks in the low-noise regime (`13.4%` at `p = 0.002`), where correlated multi-detector faults represent a larger fraction of residual MWPM decoding failures.
+The relative gain peaks in the low-noise regime (`13.2%` at `p = 0.002`), where correlated multi-detector faults represent a larger fraction of residual MWPM decoding failures.
 
 ### Single-Shot Latency vs. Accuracy Trade-Off
 
