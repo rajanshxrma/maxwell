@@ -96,6 +96,8 @@ Across epochs 1 to 3, mixed-rate validation accuracy climbed monotonically from 
 uv run pytest -q
 ```
 
+If this was useful to you, a star on the repo helps other people find it.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
